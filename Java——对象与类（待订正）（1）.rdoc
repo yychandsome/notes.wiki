@@ -1,0 +1,17 @@
+* 一.String s= new String("666") 与 String s= "666";——————————与二.&三.有关    
+  二.Java中的存储
+·寄存器（最快，个数有限慎重分配）：程序猿无法感知，暂时pass
+·Stack栈（速度仅次于寄存器，效率高）：RAM（随机访问内存）中；释放指针前移，分配后移；故编译器需掌握stack中数据大小和存活时间，如此便限制弹性。主要存储 Reference，一般对象不能存储。
+·Heap堆（较Stack慢）：RAM中；置放所有Java对象；即new分配对象时使用，不需要知道大小存活时间，弹性高(优于Stack)，但分配空间耗时较Stack多。
+·静态存储空间：RAM中；static声明（对象本身不能static）
+·常量存储空间（又称为常量池）：ROM（唯读内存）中；不改变
+·non-RAM存储空间：存活于程序之外的数据
+→→三.基本型别（外加void）
+  置于Stack不放在Heap原因：程序中多次出现，解决效率问题。
+·八大基本数据类型（大小，包装类）：byte(8-bit,Byte)  short(16,Short)  int(32,Integer)  long(64,Long)  ;  float(32,Float)(系统默认)
+double(64，Double)  ;  boolean(null，Boolean)  ; char(16,Character)  
+·数据类型转换：1.显式转换：包装类.valueOf（），如：String s= "666";int i= Integer.valueOf(s);
+              2.隐式转换：条件----低到高自动转，且类型兼容。
+ 四.数组Array
+·保证初始化：解决数组安全问题，避免C/C++中访问数组区块外地址不可预期错误，Java//牺牲空间及在执行期对数组索引值进行检查//
+·产生存储对象的数组，其实是存储references
